@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huntsville Sting U18B - Team Roster 2025-26</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.25),
+                0 0 0 1px rgba(255,255,255,0.05);
+            overflow: hidden;
+            border: 1px solid rgba(244, 196, 48, 0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f4c430 0%, #e6b800 50%, #d4af37 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 50%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(255,255,255,0.1) 20px,
+                    rgba(255,255,255,0.1) 40px
+                );
+            animation: headerFlow 25s linear infinite;
+        }
+        
+        @keyframes headerFlow {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .team-logo {
+            width: 120px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+        }
+        
+        .team-name {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            color: #1a1a1a;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+        
+        .season {
+            font-size: 1.6rem;
+            color: #333;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+        
+        .controls-section {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-bottom: 3px solid #f4c430;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .search-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 18px 60px 18px 25px;
+            font-size: 1.1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .search-box:focus {
+            border-color: #f4c430;
+            box-shadow: 
+                0 0 0 3px rgba(244, 196, 48, 0.1),
+                0 8px 25px rgba(244, 196, 48, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+        
+        .view-toggle {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 2px solid #e2e8f0;
+        }
+        
+        .toggle-btn {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #f4c430, #e6b800);
+            color: #1a1a1a;
+            box-shadow: 0 4px 12px rgba(244, 196, 48, 0.4);
+        }
+        
+        .sort-container select {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .sort-container select:focus {
+            border-color: #f4c430;
+            box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.1);
+        }
+        
+        .roster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .roster-grid.list-view {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .roster-grid.list-view .player-card {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            min-height: auto;
+        }
+        
+        .roster-grid.list-view .player-number {
+            position: static;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .roster-grid.list-view .player-info {
+            flex: 1;
+        }
+        
+        .roster-grid.list-view .parents-section {
+            margin-top: 5px;
+            padding-top: 8px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .player-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.08),
+                0 0 0 1px rgba(0,0,0,0.05);
+            border-left: 5px solid #f4c430;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 160px;
+            cursor: pointer;
+        }
+        
+        .player-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f4c430, #e6b800, #d4af37, #f4c430);
+            transform: translateX(-100%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .player-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .player-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(244, 196, 48, 0.2);
+            border-left-color: #e6b800;
+        }
+        
+        .player-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: linear-gradient(135deg, #f4c430, #e6b800);
+            color: #1a1a1a;
+            font-size: 1.8rem;
+            font-weight: 900;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 8px 20px rgba(244, 196, 48, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .player-card:hover .player-number {
+            transform: rotate(360deg) scale(1.1);
+        }
+        
+        .player-info {
+            padding-right: 80px;
+        }
+        
+        .player-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .player-lastname {
+            color: #f4c430;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .parents-section {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 2px solid #f0f4f8;
+        }
+        
+        .parents-names {
+            font-size: 1.15rem;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .player-details {
+            font-size: 0.95rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .player-status {
+            color: #f4c430;
+            font-weight: 600;
+        }
+        
+        .birth-year {
+            color: #64748b;
+        }
+        
+        .stats-bar {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .team-count {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .team-count span {
+            color: #f4c430;
+            font-size: 1.5rem;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde047 100%) !important;
+            animation: highlightPulse 2s ease-in-out;
+            border-left-color: #eab308 !important;
+        }
+        
+        @keyframes highlightPulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.02); }
+        }
+        
+        .roster-grid.fade-in .player-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .roster-grid.fade-in .player-card:nth-child(1) { animation-delay: 0.05s; }
+        .roster-grid.fade-in .player-card:nth-child(2) { animation-delay: 0.1s; }
+        .roster-grid.fade-in .player-card:nth-child(3) { animation-delay: 0.15s; }
+        .roster-grid.fade-in .player-card:nth-child(4) { animation-delay: 0.2s; }
+        .roster-grid.fade-in .player-card:nth-child(5) { animation-delay: 0.25s; }
+        .roster-grid.fade-in .player-card:nth-child(6) { animation-delay: 0.3s; }
+        .roster-grid.fade-in .player-card:nth-child(7) { animation-delay: 0.35s; }
+        .roster-grid.fade-in .player-card:nth-child(8) { animation-delay: 0.4s; }
+        .roster-grid.fade-in .player-card:nth-child(9) { animation-delay: 0.45s; }
+        .roster-grid.fade-in .player-card:nth-child(n+10) { animation-delay: 0.5s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .team-name {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+            
+            .controls-section {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            .search-container {
+                min-width: auto;
+            }
+            
+            .roster-grid {
+                grid-template-columns: 1fr;
+                padding: 25px 20px;
+                gap: 20px;
+            }
+            
+            .player-card {
+                padding: 25px 20px;
+                min-height: 140px;
+            }
+            
+            .player-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+                top: 15px;
+                right: 20px;
+            }
+            
+            .player-info {
+                padding-right: 70px;
+            }
+            
+            .player-name {
+                font-size: 1.4rem;
+            }
+            
+            .stats-bar {
+                padding: 20px;
+                text-align: center;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .roster-grid.fade-in .player-card {
+                animation: none !important;
+            }
+            .header::before {
+                animation: none !important;
+            }
+            * {
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <img src="data:image/webp;base64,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" alt="Huntsville Sting Logo" class="team-logo">
+                <h1 class="team-name">HUNTSVILLE STING</h1>
+                <div class="season">U18B • 2025-26 Season</div>
+            </div>
+        </header>
+        
+        <div class="controls-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-box" 
+                    placeholder="Search by player name, family name, or jersey number..."
+                    aria-label="Search players"
+                    autocomplete="off"
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="view-toggle" role="tablist" aria-label="View options">
+                <button 
+                    class="toggle-btn active" 
+                    id="gridView"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="rosterGrid"
+                >
+                    Grid View
+                </button>
+                <button 
+                    class="toggle-btn" 
+                    id="listView"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="rosterGrid"
+                >
+                    List View
+                </button>
+            </div>
+            
+            <div class="sort-container">
+                <select id="sortSelect" aria-label="Sort players">
+                    <option value="number">Sort by Number</option>
+                    <option value="firstName">Sort by First Name</option>
+                    <option value="lastName">Sort by Last Name</option>
+                </select>
+            </div>
+        </div>
+        
+        <main id="rosterGrid" class="roster-grid" role="tabpanel">
+            <!-- Initial content will be populated immediately by JavaScript -->
+        </main>
+        
+        <footer class="stats-bar">
+            <div class="team-count">Total Players: <span id="playerCount">17</span></div>
+            <div class="season-info">2025-26 Hockey Season</div>
+        </footer>
+    </div>
+
+    <script>
+        // Player data defined first for immediate access
+        const players = [
+            { number: 7, firstName: "Gabi", lastName: "GRIFFITHS-WIGG", parents: "Phillipa, Keith", status: "new to HGHA", birthYear: "2009" },
+            { number: 74, firstName: "Logan", lastName: "HESLOP", parents: "Ellen, Travis", status: "new to HGHA", birthYear: "2009" },
+            { number: 4, firstName: "Layla", lastName: "MUNTZ", parents: "Keltie, Kurt", status: "prev AP", birthYear: "2008" },
+            { number: 15, firstName: "Rosie", lastName: "CREASOR", parents: "Steph, Dave", status: "returning", birthYear: "2008" },
+            { number: 81, firstName: "Emilia", lastName: "JARVIS", parents: "Bev, Derek", status: "new to HGHA", birthYear: "2010" },
+            { number: 5, firstName: "Meadow", lastName: "JAMES", parents: "Katie, Tammy, Collin", status: "returning", birthYear: "2010" },
+            { number: 13, firstName: "Elyssa", lastName: "JAY", parents: "Sara, Terry", status: "returning", birthYear: "2009" },
+            { number: 9, firstName: "Kristen", lastName: "MARSHALL", parents: "Kerri, David", status: "returning", birthYear: "2008" },
+            { number: 29, firstName: "Charlotte", lastName: "ROBERTSON", parents: "Laura, Kurt", status: "returning", birthYear: "2009" },
+            { number: 6, firstName: "Alexis", lastName: "WATERS", parents: "Renee, Mike", status: "returning", birthYear: "2009" },
+            { number: 87, firstName: "Autumn", lastName: "DOCHERTY", parents: "Steve", status: "returning", birthYear: "2008" },
+            { number: 17, firstName: "Ella", lastName: "CLARK", parents: "Tara", status: "returning", birthYear: "2008" },
+            { number: 14, firstName: "Liliana", lastName: "HENDERSON", parents: "Kristy, Graham", status: "prev AP", birthYear: "2010" },
+            { number: 8, firstName: "Hailey", lastName: "PLANT", parents: "Sara, Bill", status: "prev AP", birthYear: "2008" },
+            { number: 1, firstName: "Bronte", lastName: "ELLIS", parents: "Crystal, Tim", status: "new to HGHA", birthYear: "2010" },
+            { number: 2, firstName: "Lillian", lastName: "TOLTON", parents: "Krystal, Justin", status: "new to HGHA", birthYear: "2009" },
+            { number: 22, firstName: "Jocelyne", lastName: "TRUCHON", parents: "Shona, Dan", status: "new to HGHA", birthYear: "2010" }
+        ];
+
+        let currentView = 'grid';
+        let currentSort = 'number';
+        let filteredPlayers = [...players];
+
+        // Pre-sorted player data for immediate rendering
+        const sortedPlayersByNumber = players.sort((a, b) => a.number - b.number);
+
+        function createPlayerCard(player) {
+            return `
+                <article class="player-card" 
+                         data-search="${player.firstName.toLowerCase()} ${player.lastName.toLowerCase()} ${player.parents.toLowerCase()} ${player.number}"
+                         tabindex="0"
+                         role="button"
+                         aria-label="Player ${player.firstName} ${player.lastName}, number ${player.number}">
+                    <div class="player-number" aria-label="Jersey number ${player.number}">${player.number}</div>
+                    <div class="player-info">
+                        <h2 class="player-name">
+                            ${player.firstName} <span class="player-lastname">${player.lastName}</span>
+                        </h2>
+                        <div class="parents-section">
+                            <div class="parents-names">${player.parents}</div>
+                            <div class="player-details">
+                                <span class="player-status">${player.status}</span> • <span class="birth-year">${player.birthYear}</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function sortPlayers(playersArray, sortBy) {
+            return [...playersArray].sort((a, b) => {
+                switch(sortBy) {
+                    case 'firstName':
+                        return a.firstName.localeCompare(b.firstName);
+                    case 'lastName':
+                        return a.lastName.localeCompare(b.lastName);
+                    case 'number':
+                    default:
+                        return a.number - b.number;
+                }
+            });
+        }
+
+        function renderRoster(playersToShow = players, animate = false) {
+            const rosterGrid = document.getElementById('rosterGrid');
+            const playerCount = document.getElementById('playerCount');
+            
+            if (playersToShow.length === 0) {
+                rosterGrid.innerHTML = '<div class="no-results">No players found matching your search.</div>';
+                playerCount.textContent = '0';
+                return;
+            }
+            
+            const sortedPlayers = sortPlayers(playersToShow, currentSort);
+            rosterGrid.innerHTML = sortedPlayers.map(createPlayerCard).join('');
+            playerCount.textContent = playersToShow.length;
+            
+            // Add staggered animation class for initial load
+            if (animate) {
+                rosterGrid.classList.add('fade-in');
+                // Remove the class after animation completes
+                setTimeout(() => rosterGrid.classList.remove('fade-in'), 1000);
+            }
+        }
+
+        function searchPlayers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                filteredPlayers = [...players];
+            } else {
+                filteredPlayers = players.filter(player => {
+                    const searchData = `${player.firstName} ${player.lastName} ${player.parents} ${player.number}`.toLowerCase();
+                    return searchData.includes(searchTerm);
+                });
+            }
+            
+            renderRoster(filteredPlayers, false);
+            
+            if (searchTerm && filteredPlayers.length > 0) {
+                setTimeout(() => {
+                    const cards = document.querySelectorAll('.player-card');
+                    cards.forEach(card => {
+                        if (card.dataset.search.includes(searchTerm)) {
+                            card.classList.add('highlight');
+                            setTimeout(() => card.classList.remove('highlight'), 2500);
+                        }
+                    });
+                }, 100);
+            }
+        }
+
+        function updateView() {
+            const rosterGrid = document.getElementById('rosterGrid');
+            const gridBtn = document.getElementById('gridView');
+            const listBtn = document.getElementById('listView');
+            
+            if (currentView === 'list') {
+                rosterGrid.classList.add('list-view');
+                listBtn.classList.add('active');
+                listBtn.setAttribute('aria-selected', 'true');
+                gridBtn.classList.remove('active');
+                gridBtn.setAttribute('aria-selected', 'false');
+            } else {
+                rosterGrid.classList.remove('list-view');
+                gridBtn.classList.add('active');
+                gridBtn.setAttribute('aria-selected', 'true');
+                listBtn.classList.remove('active');
+                listBtn.setAttribute('aria-selected', 'false');
+            }
+        }
+
+        // Utility function for debouncing search
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Initialize immediately when script loads
+        function init() {
+            // Ensure we're using the updated players array
+            filteredPlayers = [...players];
+            // Render roster immediately with updated data
+            renderRoster(sortedPlayersByNumber, true);
+            
+            // Set up event listeners
+            document.getElementById('searchInput').addEventListener('input', debounce(searchPlayers, 300));
+            
+            document.getElementById('gridView').addEventListener('click', () => {
+                currentView = 'grid';
+                updateView();
+            });
+            
+            document.getElementById('listView').addEventListener('click', () => {
+                currentView = 'list';
+                updateView();
+            });
+            
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderRoster(filteredPlayers, false);
+            });
+
+            // Keyboard navigation for player cards
+            document.addEventListener('keydown', (e) => {
+                if (e.target.classList.contains('player-card') && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    console.log('Player card selected:', e.target.querySelector('.player-name').textContent);
+                }
+            });
+        }
+
+        // Run initialization immediately
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
